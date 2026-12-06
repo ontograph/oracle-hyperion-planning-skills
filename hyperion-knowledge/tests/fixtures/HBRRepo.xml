@@ -1,0 +1,1695 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HBRRepo type="export" version="11.1.2.4.013">
+  <variables>
+    <variable id="50067" name="Department" product="Planning" type="member" usage="const">
+      <property name="application">Vision</property>
+      <property name="dimensionType">Entity</property>
+      <property name="useLastValue">false</property>
+      <property name="prompt_text">Select Department</property>
+      <value>"000"</value>
+    </variable>
+    <variable id="50063" name="Version" product="Planning" type="member" usage="const">
+      <property name="application">Vision</property>
+      <property name="dimensionType">Version</property>
+      <property name="useLastValue">false</property>
+      <property name="prompt_text">ID_PRMTEXT_VERSION</property>
+      <value>"Working"</value>
+    </variable>
+    <variable id="50075" name="Year" product="Planning" type="member" usage="const">
+      <property name="application">Vision</property>
+      <property name="dimensionType">Year</property>
+      <property name="useLastValue">false</property>
+      <property name="prompt_text">ID_PRMTEXT_ENTER_YEAR07</property>
+      <value>"FY13"</value>
+    </variable>
+    <variable id="50057" name="TargetVersion" product="Planning" type="member" usage="const">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="useLastValue">false</property>
+      <property name="prompt_text">Select Version to Allocate</property>
+      <property name="dimension">Version</property>
+      <property name="rule_name">ALLOCATE PLAN TARGETS</property>
+      <property name="rule">50056</property>
+      <value></value>
+      <limits type="list">
+        <property name="value">"Baseline","Acquisition","Expansion"</property>
+      </limits>
+    </variable>
+  </variables>
+  <rulesets>
+    <ruleset id="50087" name="Financial Statements - Forecast" product="Planning">
+      <property name="application">Vision</property>
+      <property name="mergeVars">true</property>
+      <step id="50070" name="INCOME STATEMENT - FORECAST" seq="1" type="rule">
+        <property name="application">Vision</property>
+        <property name="product">Planning</property>
+        <property name="plantype">Plan1</property>
+        <property name="launch_plantype">Plan1</property>
+        <property name="launch_application">Vision</property>
+      </step>
+      <step id="50058" name="BALANCE SHEET - FORECAST" seq="2" type="rule">
+        <property name="application">Vision</property>
+        <property name="product">Planning</property>
+        <property name="plantype">Plan1</property>
+        <property name="launch_plantype">Plan1</property>
+        <property name="launch_application">Vision</property>
+      </step>
+      <step id="50060" name="CASH FLOW - FORECAST" seq="3" type="rule">
+        <property name="application">Vision</property>
+        <property name="product">Planning</property>
+        <property name="plantype">Plan1</property>
+        <property name="launch_plantype">Plan1</property>
+        <property name="launch_application">Vision</property>
+      </step>
+    </ruleset>
+    <ruleset id="50088" name="Financial Statements - Plan" product="Planning">
+      <property name="application">Vision</property>
+      <property name="mergeVars">true</property>
+      <step id="50071" name="INCOME STATEMENT - PLAN" seq="1" type="rule">
+        <property name="application">Vision</property>
+        <property name="product">Planning</property>
+        <property name="plantype">Plan1</property>
+        <property name="launch_plantype">Plan1</property>
+        <property name="launch_application">Vision</property>
+      </step>
+      <step id="50059" name="BALANCE SHEET - PLAN" seq="2" type="rule">
+        <property name="application">Vision</property>
+        <property name="product">Planning</property>
+        <property name="plantype">Plan1</property>
+        <property name="launch_plantype">Plan1</property>
+        <property name="launch_application">Vision</property>
+      </step>
+      <step id="50061" name="CASH FLOW - PLAN" seq="3" type="rule">
+        <property name="application">Vision</property>
+        <property name="product">Planning</property>
+        <property name="plantype">Plan1</property>
+        <property name="launch_plantype">Plan1</property>
+        <property name="launch_application">Vision</property>
+      </step>
+    </ruleset>
+    <ruleset id="50089" name="Revenue Forecast" product="Planning">
+      <property name="application">Vision</property>
+      <property name="mergeVars">true</property>
+      <variable_references>
+        <variable_reference id="1" name="Version">
+          <property name="hidden">true</property>
+          <property name="type">3</property>
+          <property name="application">Vision</property>
+          <property name="seq_index">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="rule_name">Revenue Forecast - Products</property>
+          <property name="security">Use Default</property>
+          <property name="scope">Vision</property>
+          <property name="seq">1</property>
+        </variable_reference>
+        <variable_reference id="2" name="Department">
+          <property name="hidden">true</property>
+          <property name="type">3</property>
+          <property name="application">Vision</property>
+          <property name="seq_index">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="rule_name">Revenue Forecast - Products</property>
+          <property name="security">Use Default</property>
+          <property name="scope">Vision</property>
+          <property name="seq">2</property>
+        </variable_reference>
+      </variable_references>
+      <step id="50072" name="REVENUE FORECAST - PRODUCTS" seq="1" type="rule">
+        <property name="application">Vision</property>
+        <property name="product">Planning</property>
+        <property name="plantype">Plan1</property>
+        <property name="launch_plantype">Plan1</property>
+        <property name="launch_application">Vision</property>
+      </step>
+      <step id="50073" name="REVENUE FORECAST - SERVICES" seq="2" type="rule">
+        <property name="application">Vision</property>
+        <property name="product">Planning</property>
+        <property name="plantype">Plan1</property>
+        <property name="launch_plantype">Plan1</property>
+        <property name="launch_application">Vision</property>
+      </step>
+    </ruleset>
+    <ruleset id="50090" name="Revenue Plan" product="Planning">
+      <property name="application">Vision</property>
+      <property name="mergeVars">true</property>
+      <variable_references>
+        <variable_reference id="1" name="Department">
+          <property name="seq">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="seq_index">1</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="hidden">true</property>
+          <property name="security">Use Default</property>
+          <property name="rule_name">Revenue Plan - Products</property>
+        </variable_reference>
+        <variable_reference id="2" name="Year">
+          <property name="seq">2</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="seq_index">1</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="hidden">true</property>
+          <property name="security">Use Default</property>
+          <property name="rule_name">Revenue Plan - Products</property>
+        </variable_reference>
+      </variable_references>
+      <step id="50074" name="REVENUE PLAN - PRODUCTS" seq="1" type="rule">
+        <property name="application">Vision</property>
+        <property name="product">Planning</property>
+        <property name="plantype">Plan1</property>
+        <property name="launch_plantype">Plan1</property>
+        <property name="launch_application">Vision</property>
+      </step>
+      <step id="50076" name="REVENUE PLAN - SERVICES" seq="2" type="rule">
+        <property name="application">Vision</property>
+        <property name="product">Planning</property>
+        <property name="plantype">Plan1</property>
+        <property name="launch_plantype">Plan1</property>
+        <property name="launch_application">Vision</property>
+      </step>
+    </ruleset>
+  </rulesets>
+  <rules>
+    <rule id="50056" name="Allocate Plan Targets" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Allocate Plan Targets</property>
+      <property name="disabled">false</property>
+      <variable_references>
+        <variable_reference id="1" name="TargetVersion">
+          <property name="plantype">Plan1</property>
+          <property name="hidden">false</property>
+          <property name="type">3</property>
+          <property name="application">Vision</property>
+          <property name="rule">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="rule_name">Allocate Plan Targets</property>
+          <property name="scope">Vision.Plan1.Allocate Plan Targets</property>
+          <property name="seq">1</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[SET CREATEBLOCKONEQ ON;
+SET AGGMISSG ON;
+
+FIX ("Plan","Target",@CHILDREN("403"))
+	FIX("4110")
+	"P_000" = @ROUND( ("TD"->"4001"->"P_TP"->{TargetVersion}) *(@MDSHIFT("4001"->"Product"->"Actual"->"Working",-2,"Year",))/ (@MDSHIFT("TD"->"4001"->"Product"->"Actual"->"Working",-2,"Year",)),2);
+	ENDFIX
+	FIX("5110")
+	"P_000" = @ROUND(("TD"->"P_TP"->{TargetVersion}) *(@MDSHIFT("Product"->"Actual"->"Working",-2,"Year",))/ (@MDSHIFT("TD"->"Product"->"Actual"->"Working",-2,"Year",)),2);
+	ENDFIX
+ENDFIX
+
+FIX ("Plan","Target","7110")
+	FIX(@DESCENDANTS("TD") AND @LEVMBRS("Entity",0))
+	"P_000" = @ROUND( ("TD"->"OpEx"->"P_TP"->{TargetVersion}) *(@MDSHIFT("OpEx"->"Product"->"Actual"->"Working",-2,"Year",))/ (@MDSHIFT("TD"->"OpEx"->"Product"->"Actual"->"Working",-2,"Year",)),2);
+	ENDFIX
+ENDFIX
+
+ 
+FIX (@IDESCENDANTS("BS"),"Plan")
+	DATACOPY {TargetVersion} to "Target";
+ENDFIX
+
+FIX ("Plan","Target")
+	CALC DIM ("Account","Period","Entity","Product");
+ENDFIX]]></script>
+    </rule>
+    <rule id="50058" name="Balance Sheet - Forecast" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">plan1</property>
+      <property name="display_label">Balance Sheet - Forecast</property>
+      <script><![CDATA[SET UPDATECALC OFF ;
+
+SET AGGMISSG ON;
+
+/*SET CREATENONMISSINGBLK ON ;*/
+FIX (@IDESCENDANTS("BS"),"Jan":&ThisMonth,&CurYr)
+DATACOPY "Actual"->&ActVersion->"TD"->"P_TP" TO &CurForecast->&CurVersion->"000"->"P_000";
+ENDFIX
+FIX (&CurForecast,&CurVersion)
+  LOOP (2)
+    @IDESCENDANTS("BS");
+    FIX (@IDESCENDANTS("BS"))
+       CALC DIM ("Period","Entity","Product");
+    ENDFIX
+    FIX ("000")
+      "P_000"(
+        IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1) AND @ISMBR(&CurYr)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2) AND @ISMBR(&CurYr)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3) AND @ISMBR(&CurYr)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4) AND @ISMBR(&CurYr)))
+          IF (@ISDESC("BS")) 
+            "No Period" = @MDSHIFT(@CURRMBR("Account")->"Entity"->"Product"->"Dec"->"Actual"->&ActVersion,-1,"Year",);
+            "3310"->"No Period" = "3310"->"No Period" + "3320"->"No Period";
+            "3320"->"No Period" = #missing;
+          ENDIF
+        ENDIF
+      )
+      "P_000"(
+        IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1) AND @ISMBR(&NextYear)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2) AND @ISMBR(&NextYear)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3) AND @ISMBR(&NextYear)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4) AND @ISMBR(&NextYear)))
+          IF (@ISDESC("BS")) 
+            "No Period" = @MDSHIFT(@CURRMBR("Account")->"Entity"->"Product"->"Dec"->"Forecast"->&CurVersion,-1,"Year",);
+            "3310"->"No Period" = "3310"->"No Period" + "3320"->"No Period";
+            "3320"->"No Period" = #missing;
+          ENDIF
+        ENDIF
+      )
+      "P_000"(
+        IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4)))
+          IF (@ISDESC("YearTotal"))
+            "1210" = "4110"->"Entity"->"Product" / 30 * "DSO";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "7730" = "1210"  * "BadDebtPct"->"000"->"P_000";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1260" = @PRIOR("1260"->"000"->"P_000")  -  "7730";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1410" = "5000"->"Entity"->"Product" / 30 * "DaysInv";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1340" = "7001"->"Entity"->"Product"  * "PrepaidPct";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1510" = @PRIOR("1510")  +  "CapEx: Land";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1520" = @PRIOR("1520")  +  "CapEx: Building and Improvements";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1530" = @PRIOR("1530")  +  "CapEx: Machinery & Equipment";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1540" = @PRIOR("1540")  +  "CapEx: Furniture";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1550" = @PRIOR("1550")  +  "CapEx: Vehicles";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1560" = @PRIOR("1560")  +  "CapEx: Computers & Software";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1570" = @PRIOR("1570");
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1580" = @PRIOR("1580");
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1565" = @PRIOR("1565")  +  "CapEx: Intangible Assets";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1610" = @PRIOR("1610") - "7310"->"Entity"->"Product";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1620" = @PRIOR("1620") - "7320"->"Entity"->"Product";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1630" = @PRIOR("1630") - "7330"->"Entity"->"Product";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1640" = @PRIOR("1640") - "7340"->"Entity"->"Product";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1650" = @PRIOR("1650") - "7350"->"Entity"->"Product";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1660" = @PRIOR("1660") - "7360"->"Entity"->"Product";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1665" = @PRIOR("1665") - "7365"->"Entity"->"Product";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1720" = @PRIOR("1720");
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1810" = @PRIOR("1810");
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "1820" = @PRIOR("1820");
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "2210" = "5000"->"Entity"->"Product" / 30 * "DPO";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "2225" = "6000"->"Entity"->"Product"  * "AccrPRPct";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "2370" = @PRIOR("2370")  +  "ICPayIncr";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "2530" = @PRIOR("2530");
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "2300" = @PRIOR("2300");
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "2600" = @PRIOR("2600")  +  "LTDebtIncr";
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "3100" = @PRIOR("3100");
+          ENDIF
+          IF (@ISDESC("YearTotal"))
+            "3200" = @PRIOR("3200");
+          ENDIF
+          IF (@ISMBR("Jan"))
+            "3310" = @PRIOR("3310");
+            "3320" = "NI"->"Entity"->"Product";
+          ELSEIF (NOT @ISMBR("Jan") AND @ISDESC("YearTotal"))
+            "3310" = @PRIOR("3310");
+            "3320" = @PRIOR("3320") + "NI"->"Entity"->"Product";
+          ENDIF
+          "1110" = #missing;
+        ENDIF
+      )
+      FIX ("P_000")
+        @IDESCENDANTS("BS");
+        
+        "1110" (
+        
+             IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4)))
+        
+        	 IF (@ISUDA("Account","Asset"))
+        
+                  "1110" = "TLOE" - "1001";
+        
+                ELSE
+        
+                  "1110" = "1001" - "TLOE";
+        
+        	ENDIF
+        
+        ENDIF
+        
+        )
+      ENDFIX
+    ENDFIX
+    @IDESCENDANTS("BS");
+    FIX (@IDESCENDANTS("BS"))
+       CALC DIM ("Period","Entity","Product");
+    ENDFIX
+  ENDLOOP
+ENDFIX]]></script>
+    </rule>
+    <rule id="50059" name="Balance Sheet - Plan" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Balance Sheet - Plan</property>
+      <script><![CDATA[SET AGGMISSG ON;
+
+
+
+SET UPDATECALC OFF;
+FIX ("Plan","Revised Plan",&CurVersion)
+  LOOP (2)
+    @IDESCENDANTS("BS");
+    
+    FIX (@IDESCENDANTS("BS"))
+       CALC DIM ("Period","Entity","Product");
+    ENDFIX
+    FIX ("000")
+      "P_000"(
+        IF (@ISMBR(&CurYr))
+          IF (@ISDESC("BS")) 
+            "No Period" = @MDSHIFT(@CURRMBR("Account")->"Entity"->"Product"->"Dec"->"Actual"->&ActVersion,-1,"Year",);
+            "3310"->"No Period" = "3310"->"No Period" + "3320"->"No Period";
+            "3320"->"No Period" = #missing;
+          ENDIF
+        ENDIF
+      )
+      "P_000"(
+        IF (@ISMBR(&NextYear))
+          IF (@ISDESC("BS")) 
+            "No Period" = @MDSHIFT(@CURRMBR("Account")->"Entity"->"Product"->"Dec"->"Plan"->&CurVersion,-1,"Year",);
+            "3310"->"No Period" = "3310"->"No Period" + "3320"->"No Period";
+            "3320"->"No Period" = #missing;
+          ENDIF
+        ENDIF
+      )
+      FIX ("Jan":"Dec","P_000")
+        "1210"(
+          IF (@ISDESC("YearTotal"))
+            "1210" = "4110"->"Entity"->"Product" / 30 * "DSO";
+          ENDIF
+        )
+        "1260"(
+          IF (@ISDESC("YearTotal"))
+            "1260" = @PRIOR("1260"->"000"->"P_000")  -  "7730";
+          ENDIF
+        )
+        "7730"(
+          IF (@ISDESC("YearTotal"))
+            "7730" = "1210"  * "BadDebtPct"->"000"->"P_000";
+          ENDIF
+        )
+        "1410"(
+          IF (@ISDESC("YearTotal"))
+            "1410" = "5000"->"Entity"->"Product" / 30 * "DaysInv";
+          ENDIF
+        )
+        "1340"(
+          IF (@ISDESC("YearTotal"))
+            "1340" = "7001"->"Entity"->"Product"  * "PrepaidPct";
+          ENDIF
+        )
+        "1510"(
+          IF (@ISDESC("YearTotal"))
+            "1510" = @PRIOR("1510")  +  "CapEx: Land";
+          ENDIF
+        )
+        "1520"(
+          IF (@ISDESC("YearTotal"))
+            "1520" = @PRIOR("1520")  +  "CapEx: Building and Improvements";
+          ENDIF
+        )
+        "1530"(
+          IF (@ISDESC("YearTotal"))
+            "1530" = @PRIOR("1530")  +  "CapEx: Machinery & Equipment";
+          ENDIF
+        )
+        "1540"(
+          IF (@ISDESC("YearTotal"))
+            "1540" = @PRIOR("1540")  +  "CapEx: Furniture";
+          ENDIF
+        )
+        "1550"(
+          IF (@ISDESC("YearTotal"))
+            "1550" = @PRIOR("1550")  +  "CapEx: Vehicles";
+          ENDIF
+        )
+        "1560"(
+          IF (@ISDESC("YearTotal"))
+            "1560" = @PRIOR("1560")  +  "CapEx: Computers & Software";
+          ENDIF
+        )
+        "1570"(
+          IF (@ISDESC("YearTotal"))
+            "1570" = @PRIOR("1570");
+          ENDIF
+        )
+        "1580"(
+          IF (@ISDESC("YearTotal"))
+            "1580" = @PRIOR("1580");
+          ENDIF
+        )
+        "1565"(
+          IF (@ISDESC("YearTotal"))
+            "1565" = @PRIOR("1565")  +  "CapEx: Intangible Assets";
+          ENDIF
+        )
+        "1610"(
+          IF (@ISDESC("YearTotal"))
+            "1610" = @PRIOR("1610") - "7310"->"Entity"->"Product";
+          ENDIF
+        )
+        "1620"(
+          IF (@ISDESC("YearTotal"))
+            "1620" = @PRIOR("1620") - "7320"->"Entity"->"Product";
+          ENDIF
+        )
+        "1630"(
+          IF (@ISDESC("YearTotal"))
+            "1630" = @PRIOR("1630") - "7330"->"Entity"->"Product";
+          ENDIF
+        )
+        "1640"(
+          IF (@ISDESC("YearTotal"))
+            "1640" = @PRIOR("1640") - "7340"->"Entity"->"Product";
+          ENDIF
+        )
+        "1650"(
+          IF (@ISDESC("YearTotal"))
+            "1650" = @PRIOR("1650") - "7350"->"Entity"->"Product";
+          ENDIF
+        )
+        "1660"(
+          IF (@ISDESC("YearTotal"))
+            "1660" = @PRIOR("1660") - "7360"->"Entity"->"Product";
+          ENDIF
+        )
+        "1665"(
+          IF (@ISDESC("YearTotal"))
+            "1665" = @PRIOR("1665") - "7365"->"Entity"->"Product";
+          ENDIF
+        )
+        "1720"(
+          IF (@ISDESC("YearTotal"))
+            "1720" = @PRIOR("1720");
+          ENDIF
+        )
+        "1810"(
+          IF (@ISDESC("YearTotal"))
+            "1810" = @PRIOR("1810");
+          ENDIF
+        )
+        "1820"(
+          IF (@ISDESC("YearTotal"))
+            "1820" = @PRIOR("1820");
+          ENDIF
+        )
+        "2210"(
+          IF (@ISDESC("YearTotal"))
+            "2210" = "5000"->"Entity"->"Product" / 30 * "DPO";
+          ENDIF
+        )
+        "2225"(
+          IF (@ISDESC("YearTotal"))
+            "2225" = "6000"->"Entity"->"Product"  * "AccrPRPct";
+          ENDIF
+        )
+        "2370"(
+          IF (@ISDESC("YearTotal"))
+            "2370" = @PRIOR("2370")  +  "ICPayIncr";
+          ENDIF
+        )
+        "2530"(
+          IF (@ISDESC("YearTotal"))
+            "2530" = @PRIOR("2530");
+          ENDIF
+        )
+        "2300"(
+          IF (@ISDESC("YearTotal"))
+            "2300" = @PRIOR("2300");
+          ENDIF
+        )
+        "2600"(
+          IF (@ISDESC("YearTotal"))
+            "2600" = @PRIOR("2600")  +  "LTDebtIncr";
+          ENDIF
+        )
+        "3100"(
+          IF (@ISDESC("YearTotal"))
+            "3100" = @PRIOR("3100");
+          ENDIF
+        )
+        "3200"(
+          IF (@ISDESC("YearTotal"))
+            "3200" = @PRIOR("3200");
+          ENDIF
+        )
+        "3310"(
+          IF (@ISMBR("Jan"))
+            "3310" = @PRIOR("3310");
+            "3320" = "NI"->"Entity"->"Product";
+          ELSEIF (NOT @ISMBR("Jan") AND @ISDESC("YearTotal"))
+            "3310" = @PRIOR("3310");
+            "3320" = @PRIOR("3320") + "NI"->"Entity"->"Product";
+          ENDIF
+        )
+        CLEARDATA "1110";
+        CALC DIM ("Account") ;
+        "1110"(
+          IF (@ISUDA("Account","Asset"))
+            "1110" = "TLOE" - "1001";
+          ELSE
+            "1110" = "1001" - "TLOE";
+          ENDIF
+        )
+      ENDFIX
+    ENDFIX
+  ENDLOOP
+  @IDESCENDANTS("BS");
+  
+  FIX (@IDESCENDANTS("BS"))
+     CALC DIM ("Period","Entity","Product");
+  ENDFIX
+ENDFIX]]></script>
+    </rule>
+    <rule id="50080" name="Capex Forecast" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Capex Forecast</property>
+      <variable_references>
+        <variable_reference id="1" name="Version">
+          <property name="seq">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="security">Use Default</property>
+          <property name="rule_name">Capex Forecast</property>
+        </variable_reference>
+        <variable_reference id="2" name="Department">
+          <property name="seq">2</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Capex Forecast</property>
+          <property name="hasvalue">true</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[SET AGGMISSG ON;
+FIX (&CurForecast,{Version},{Department},"P_000")
+  "7320"(
+    IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4)))
+      "7320" = @XDIMSLN("CapEx: Building and Improvements",0,120,&QRFYr1:&QRFYr4,"Jan":"Dec");
+      "7330" = @XDIMSLN("CapEx: Machinery & Equipment",0,60,&QRFYr1:&QRFYr4,"Jan":"Dec");
+      "7340" = @XDIMSLN("CapEx: Furniture",0,36,&QRFYr1:&QRFYr4,"Jan":"Dec");
+      "7350" = @XDIMSLN("CapEx: Vehicles",0,48,&QRFYr1:&QRFYr4,"Jan":"Dec");
+      "7360" = @XDIMSLN("CapEx: Computers & Software",0,36,&QRFYr1:&QRFYr4,"Jan":"Dec");
+      "7365" = @XDIMSLN("CapEx: Intangible Assets",0,60,&QRFYr1:&QRFYr4,"Jan":"Dec");
+      "7300";
+      "Capital Expenditures";
+    ENDIF
+  )
+ENDFIX]]></script>
+    </rule>
+    <rule id="50079" name="Capex Plan" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Capex Plan</property>
+      <variable_references>
+        <variable_reference id="2" name="Department">
+          <property name="seq">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Capex Plan</property>
+          <property name="hasvalue">true</property>
+        </variable_reference>
+        <variable_reference id="1" name="Version">
+          <property name="seq">2</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Capex Plan</property>
+        </variable_reference>
+        <variable_reference id="3" name="Year">
+          <property name="seq">3</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Capex Plan</property>
+          <property name="hasvalue">true</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[SET AGGMISSG ON;
+FIX ({Year},"Plan",{Version})
+  FIX ({Department},"P_000")
+    "7320" = @SLN("CapEx: Building and Improvements",0,120,"Jan":"Dec");
+    "7330" = @SLN("CapEx: Machinery & Equipment",0,60,"Jan":"Dec");
+    "7340" = @SLN("CapEx: Furniture",0,36,"Jan":"Dec");
+    "7350" = @SLN("CapEx: Vehicles",0,48,"Jan":"Dec");
+    "7360" = @SLN("CapEx: Computers & Software",0,36,"Jan":"Dec");
+    "7365" = @SLN("CapEx: Intangible Assets",0,60,"Jan":"Dec");
+    "7300";
+    "Capital Expenditures";
+  ENDFIX
+ENDFIX]]></script>
+    </rule>
+    <rule id="50060" name="Cash Flow - Forecast" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">plan1</property>
+      <property name="display_label">Cash Flow - Forecast</property>
+      <script><![CDATA[SET UPDATECALC OFF ;
+SET AGGMISSG ON;
+FIX (@IDESCENDANTS("CF"),"Jan":&ThisMonth,&CurYr)
+DATACOPY "Actual"->&ActVersion->"TD"->"P_TP" TO &CurForecast->&CurVersion->"000"->"P_000";
+ENDFIX
+FIX (&CurForecast,&CurVersion)
+  FIX ("000")
+    "P_000"(
+      IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4)))
+        IF (@ISDESC("YearTotal"))
+          "Change in Accounts Receivable" = @PRIOR("1200") - "1200";
+          "Change in Inventory" = @PRIOR("1400") - "1400";
+          "Change in Prepaid" = @PRIOR("1300") - "1300";
+          "Change in Accounts Payable" = "2210" - @PRIOR("2210");
+          "Change in Other Accrued Liabilities" = "Accrued Liabilities Total" - @PRIOR("Accrued Liabilities Total");
+          "Capital Equipment Purchases" = @PRIOR("1500") - "1500";
+          "Changes in Other Assets" = @PRIOR("1700") - "1700";
+          "Increase (Decrease) in Long Term Debt" = "2999" - @PRIOR("2999");
+          "Issuance (Repurchase) of Common Stock" = "3100" - @PRIOR("3100");
+          "Changes in Other Equity" = "Other Equity Total" - @PRIOR("Other Equity Total");
+          "Cash Beginning Balance" = @PRIOR("1100");
+        ENDIF
+      ENDIF
+    )
+  ENDFIX
+  @IDESCENDANTS("CF");
+  FIX (@DESCENDANTS("CF"))
+  
+      CALC DIM ("Period","Entity","Product");
+  
+  ENDFIX
+ENDFIX]]></script>
+    </rule>
+    <rule id="50061" name="Cash Flow - Plan" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Cash Flow - Plan</property>
+      <script><![CDATA[FIX (&NextYear,"Plan","Revised Plan",&CurVersion)
+  FIX ("000","P_000")
+    "Change in Accounts Receivable"(
+      IF (@ISDESC("YearTotal"))
+        "Change in Accounts Receivable" = @PRIOR("1200") - "1200";
+        "Change in Inventory" = @PRIOR("1400") - "1400";
+        "Change in Prepaid" = @PRIOR("1300") - "1300";
+        "Change in Accounts Payable" = "2210" - @PRIOR("2210");
+        "Change in Other Accrued Liabilities" = "Accrued Liabilities Total" - @PRIOR("Accrued Liabilities Total");
+        "Capital Equipment Purchases" = @PRIOR("1500") - "1500";
+        "Changes in Other Assets" = @PRIOR("1700") - "1700";
+        "Increase (Decrease) in Long Term Debt" = "2999" - @PRIOR("2999");
+        "Issuance (Repurchase) of Common Stock" = "3100" - @PRIOR("3100");
+        "Changes in Other Equity" = "Other Equity Total" - @PRIOR("Other Equity Total");
+        "Cash Beginning Balance" = @PRIOR("1100");
+      ENDIF
+    )
+  ENDFIX
+  FIX ( (@IDESCENDANTS("CF")) )
+     CALC DIM ("Period","Entity","Product");
+  ENDFIX
+ENDFIX]]></script>
+    </rule>
+    <rule id="50062" name="Clear Facilities Allocation" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Clear Facilities Allocation</property>
+      <variable_references>
+        <variable_reference id="1" name="Version">
+          <property name="seq">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Clear Facilities Allocation</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[SET AGGMISSG ON;
+FIX ("Plan",{Version})
+   FIX(@IDESCENDANTS("Allocation - Facilities"),@IDESCENDANTS("TD"))
+      CLEARDATA &NextYear;
+   ENDFIX
+   FIX ("110",&NextYear)
+      CLEARDATA "Allocations Out";
+   ENDFIX
+   @IDESCENDANTS("Allocations");
+   FIX(@IDESCENDANTS("Allocations"))  
+      CALC DIM ("Period","Entity","Product");
+ENDFIX
+ENDFIX
+
+
+]]></script>
+    </rule>
+    <rule id="50064" name="Clear HR Allocation" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Clear HR Allocation</property>
+      <variable_references>
+        <variable_reference id="1" name="Version">
+          <property name="seq">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Clear HR Allocation</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[SET AGGMISSG ON;
+FIX ("Plan",{Version})
+   FIX(@IDESCENDANTS("Allocation - Administrative"),@IDESCENDANTS("TD"))
+      CLEARDATA &NextYear;
+   ENDFIX
+   FIX ("810",&NextYear)
+      CLEARDATA "Allocations Out";
+   ENDFIX
+   @IDESCENDANTS("Allocations");
+   FIX(@IDESCENDANTS("Allocations"))  
+      CALC DIM ("Period","Entity","Product");
+ENDFIX
+ENDFIX
+
+
+]]></script>
+    </rule>
+    <rule id="50065" name="Clear Plan Targets" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Clear Plan Targets</property>
+      <script><![CDATA[FIX ("Plan")
+
+	CLEARDATA "Target";
+
+ 
+
+ENDFIX]]></script>
+    </rule>
+    <rule id="50066" name="Clear Revenue Forecast" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Clear Revenue Forecast</property>
+      <variable_references>
+        <variable_reference id="2" name="Department">
+          <property name="seq">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Clear Revenue Forecast</property>
+          <property name="hasvalue">true</property>
+        </variable_reference>
+        <variable_reference id="1" name="Version">
+          <property name="seq">2</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Clear Revenue Forecast</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[FIX (@IDESCENDANTS("GP"),"Units","ASP",&CurForecast,{Department})
+  {Version}(
+    IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4)))
+      {Version} = #missing;
+    ENDIF
+  )
+ENDFIX]]></script>
+    </rule>
+    <rule id="50084" name="Copy Actual Drivers and Rates" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Copy Actual Drivers and Rates</property>
+      <variable_references>
+        <variable_reference id="1" name="Department">
+          <property name="seq">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Copy Actual Drivers and Rates</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[FIX ("BegBalance",{Department})
+   FIX ("Driver Rate")
+      DATACOPY "Actual"->&LastYr to &CurForecast->"No Year";
+   ENDFIX
+   FIX ("Driver")
+      DATACOPY "Plan"->&NextYear to &CurForecast->"No Year";
+   ENDFIX
+ENDFIX
+
+
+
+]]></script>
+    </rule>
+    <rule id="50083" name="Copy Plan Drivers and Rates" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Copy Plan Drivers and Rates</property>
+      <variable_references>
+        <variable_reference id="1" name="Department">
+          <property name="seq">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Copy Plan Drivers and Rates</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[FIX ("BegBalance",{Department})
+   FIX ("Driver Rate")
+      DATACOPY "Plan"->&CurYr to &CurForecast->"No Year";
+   ENDFIX
+   FIX ("Driver")
+      DATACOPY "Plan"->&NextYear to &CurForecast->"No Year";
+   ENDFIX
+ENDFIX
+
+
+
+
+
+
+
+
+]]></script>
+    </rule>
+    <rule id="50068" name="Facilities Allocation" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Facilities Allocation</property>
+      <variable_references>
+        <variable_reference id="1" name="Version">
+          <property name="seq">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Facilities Allocation</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[SET LOCKBLOCK HIGH;
+FIX (@IDESCENDANTS("YearTotal"),&NextYear,"Plan",{Version},"P_000")
+FIX ("Square Feet")
+  @IDESCENDANTS ("TD");
+ENDFIX
+FIX (@RELATIVE("TD",0))
+"Allocation - Facilities" = ("OpEx before Allocations"->"110" * "Square Feet" / "Square Feet"->"TD") * (100/100);
+ENDFIX
+ENDFIX
+FIX ("Allocation - Facilities")
+FIX(@IDESCENDANTS("YearTotal"))
+FIX (&NextYear,"Plan",{Version},"P_000")
+@Idescendants ("TD");
+ENDFIX
+ENDFIX
+ENDFIX
+FIX (@IDESCENDANTS("YearTotal"),&NextYear,"Plan",{Version},"P_000")
+   FIX ("110")
+   "Allocations Out" = "OpEx before Allocations" * (100/100);
+   ENDFIX
+ENDFIX]]></script>
+    </rule>
+    <rule id="50069" name="HR Allocation" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">HR Allocation</property>
+      <variable_references>
+        <variable_reference id="1" name="Version">
+          <property name="seq">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">HR Allocation</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[FIX (@IDESCENDANTS("YearTotal"),&NextYear,"Plan",{Version},"P_000")
+FIX ("9000")
+  @IDESCENDANTS ("TD");
+ENDFIX
+FIX (@RELATIVE("TD",0))
+"Allocation - Administrative" = ("OpEx before Allocations"->"810" * "9000" / "9000"->"TD") * (100/100);
+ENDFIX
+ENDFIX
+FIX ("Allocation - Administrative")
+FIX(@IDESCENDANTS("YearTotal"))
+FIX (&NextYear,"Plan",{Version},"P_000")
+@Idescendants ("TD");
+ENDFIX
+ENDFIX
+ENDFIX
+FIX (@IDESCENDANTS("YearTotal"),&NextYear,"Plan",{Version},"P_000")
+   FIX ("810")
+   "Allocations Out" = "OpEx before Allocations" * (100/100);
+   ENDFIX
+ENDFIX]]></script>
+    </rule>
+    <rule id="50070" name="Income Statement - Forecast" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">plan1</property>
+      <property name="display_label">Income Statement - Forecast</property>
+      <script><![CDATA[FIX (&CurForecast,&CurVersion)
+  SET UPDATECALC OFF;
+  
+  SET AGGMISSG ON;
+  
+  @IDESCENDANTS("NI");
+  
+  CALC DIM ("Account","Period","Entity","Product");
+  
+  ("ASP" = @ROUND("4110" / "Units",2);
+  "COS Rate" = @ROUND("5110" / "Units",2);)
+ENDFIX]]></script>
+    </rule>
+    <rule id="50071" name="Income Statement - Plan" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Income Statement - Plan</property>
+      <script><![CDATA[FIX (&NextYear,&CurVersion)
+  FIX ("Plan","Adj Plan")
+    SET UPDATECALC OFF;
+    SET AGGMISSG ON;
+    
+    CALC DIM ("Account","Period","Entity","Product");
+    
+    ("ASP" = @ROUND("4110" / "Units",2);
+    "COS Rate" = @ROUND("5110" / "Units",2);
+    "Gross Margin %" = @ROUND("GP" / "4001",2);)
+  ENDFIX
+  FIX (@IDESCENDANTS("NI"))
+    "Revised Plan" = "Plan" + "Adj Plan";
+  ENDFIX
+ENDFIX]]></script>
+    </rule>
+    <rule id="50082" name="Operating Expense Adj Plan" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Operating Expense Adj Plan</property>
+      <script><![CDATA[SET AGGMISSG ON;
+FIX ("Adj Plan",&NextYear,"P_000",@RELATIVE("7001",0),@CHILDREN("403"))
+      &CurVersion (
+      IF ("Driver Rate"->"BegBalance" != #missing)
+         &CurVersion = "Driver Volume"->"Plan" * "Driver Rate"->"BegBalance";
+      ENDIF
+      )
+ENDFIX
+
+FIX (@IDESCENDANTS("OpEx"),&CurVersion);
+   "Adj Plan";
+   "Revised Plan" = "Plan" + "Adj Plan";
+ENDFIX
+FIX ("Adj Plan","Revised Plan",&CurVersion)
+   @IDESCENDANTS("OpEx");
+ENDFIX
+
+
+]]></script>
+    </rule>
+    <rule id="50086" name="Operating Expenses Forecast" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="enablePostProcessing">false</property>
+      <property name="display_label">Operating Expenses Forecast</property>
+      <property name="enablePreProcessing">false</property>
+      <script><![CDATA[SET UPDATECALC OFF;
+SET AGGMISSG ON;
+
+FIX (&CurForecast,"P_000",@CHILDREN("403"))
+  "Sales Calls";
+  "5800" (
+    IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4)))
+       "5800" = @ROUND("9000" * "Average Salaries",2);
+       "6100" = @ROUND("5800" * "Employee Benefits %",2);
+    ENDIF
+    )   
+   FIX (@RELATIVE("7001",0))
+    /*Driver: 1 = % of Revenue, 2 = Units, 3 = Headcount Hours, 4 = Sales Calls, 5 = Trips, 6 = Square Feet, 7 = Input or Blank */
+    /*Method: 1 = Last Year Actual, 2 = Current Year Plan, 3 = Current Year Forecast */
+  "Driver Volume" (
+    IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4)))
+        IF ("Driver"->"No Year"->"BegBalance" ==1)
+          "Driver Volume" = "4001"->"P_TP1"->&CurVersion;
+        ELSEIF ("Driver"->"No Year"->"BegBalance" ==2)
+          "Driver Volume" = "Units"->"P_TP1"->&CurVersion;
+        ELSEIF ("Driver"->"No Year"->"BegBalance" ==3)
+          "Driver Volume" = "9000"->&CurVersion * 2080/12;
+        ELSEIF ("Driver"->"No Year"->"BegBalance" ==4)
+          "Driver Volume" = "Sales Calls"->"BegBalance"->&CurVersion->&QRFYr4/12;
+        ELSEIF ("Driver"->"No Year"->"BegBalance" ==5)
+          "Driver Volume" = "Trips"->&CurVersion;
+        ELSEIF ("Driver"->"No Year"->"BegBalance" ==6)
+          "Driver Volume" = "Square Feet"->&CurVersion/12;
+        ELSEIF (("Driver"->"No Year"->"BegBalance" ==7 OR "Driver"->"No Year" == #missing) AND "Method"->"BegBalance" == 1)
+          "Driver Volume" = "Actual"->&ActVersion->&LastYr;
+        ELSEIF (("Driver"->"No Year"->"BegBalance" ==7 OR "Driver"->"No Year" == #missing) AND "Method"->"BegBalance" == 2)
+          "Driver Volume" = "Plan"->&PlanVersion->&CurYr;
+        ELSEIF (("Driver"->"No Year"->"BegBalance" ==7 OR "Driver"->"No Year" == #missing) AND "Method"->"BegBalance" == 3)
+          "Driver Volume" = "Forecast"->&ForVersion->&CurYr;
+        ENDIF
+      ENDIF
+	  )
+   ENDFIX
+ENDFIX
+
+FIX (&CurForecast,"P_000",@CHILDREN("403"))
+	FIX (@RELATIVE("7001",0))
+  "Driver Rate" (
+    IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4)))
+       IF ("Driver"->"BegBalance"->"No Year" == 7)
+          &CurVersion = "Driver Volume";
+       ELSE
+          &CurVersion = "Driver Volume" * "Driver Rate"->"BegBalance"->"No Year";
+       ENDIF
+    ENDIF
+	     )
+	ENDFIX
+ENDFIX
+
+FIX (&CurForecast,&CurVersion,"P_000","Trips","Square Feet","9000")
+   "403";
+ENDFIX
+
+FIX (&CurForecast,&CurVersion,"P_000",@ICHILDREN("403"))
+   @IDESCENDANTS("OpEx");
+ENDFIX
+
+ 
+FIX (&CurForecast,"P_000","403")
+   "Average Salaries" = "5800" / "9000";
+   "Employee Benefits %" = "6100" / "5800";
+ENDFIX
+]]></script>
+    </rule>
+    <rule id="50081" name="Operating Expenses Plan" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="enablePostProcessing">false</property>
+      <property name="display_label">Operating Expenses Plan</property>
+      <property name="enablePreProcessing">false</property>
+      <script><![CDATA[SET UPDATECALC OFF;
+SET AGGMISSG ON;
+
+FIX ("Plan",&NextYear,"P_000",@CHILDREN("403"))
+    "5800" = @ROUND("9000" * "Average Salaries",2);
+    "6100" = @ROUND("5800" * "Employee Benefits %",2);
+    "Sales Calls";
+ENDFIX
+
+FIX ("Plan",&CurVersion,&NextYear,@ICHILDREN("403"))
+   @IDESCENDANTS("OpEx");
+ENDFIX
+
+FIX ("Plan",&CurVersion,&NextYear)
+   FIX(@IDESCENDANTS("OpEx"),"Trips","Square Feet","9000","Average Salaries")
+      CALC DIM ("Entity");
+   ENDFIX
+   ("Average Salaries" = @ROUND("5800" / "9000",2);
+   "Employee Benefits %" = @ROUND("6100" / "5800",2);)
+ENDFIX
+
+/* Driver: 1 = % of Revenue, 2 = Units, 3 = Headcount Hours, 4 = Sales Calls, 5 = Trips, 6 = Square Feet, 7 = Input or Blank */
+/*Method: 1 = Last Year Actual, 2 = Current Year Plan, 3 = Current Year Forecast */
+FIX ("Plan",&NextYear,"P_000")
+	FIX (@RELATIVE("7001",0),@CHILDREN("403"))
+  "Driver Volume" (
+    IF (@ISMBR(@Relative("YearTotal",0)))
+        IF ("Driver"->"BegBalance" ==1)
+          "Driver Volume" = "4001"->"P_TP1"->&CurVersion;
+        ELSEIF ("Driver"->"BegBalance" ==2)
+          "Driver Volume" = "Units"->"P_TP1"->&CurVersion;
+        ELSEIF ("Driver"->"BegBalance" ==3)
+          "Driver Volume" = "9000"->&CurVersion * 2080/12;
+        ELSEIF ("Driver"->"BegBalance" ==4)
+          "Driver Volume" = "Sales Calls"->"BegBalance"->&CurVersion/12;
+        ELSEIF ("Driver"->"BegBalance" ==5)
+          "Driver Volume" = "Trips"->&CurVersion;
+        ELSEIF ("Driver"->"BegBalance" ==6)
+          "Driver Volume" = "Square Feet"->&CurVersion/12;
+        ELSEIF (("Driver"->"BegBalance" ==7 OR "Driver" == #missing) AND "Method"->"BegBalance" == 1)
+          "Driver Volume" = "Actual"->&ActVersion->&LastYr;
+        ELSEIF (("Driver"->"BegBalance" ==7 OR "Driver" == #missing) AND "Method"->"BegBalance" == 2)
+          "Driver Volume" = "Plan"->&PlanVersion->&CurYr;
+        ELSEIF (("Driver"->"BegBalance" ==7 OR "Driver" == #missing) AND "Method"->"BegBalance" == 3)
+          "Driver Volume" = "Forecast"->&ForVersion->&CurYr;
+        ENDIF
+      ENDIF
+	  )
+	ENDFIX
+ENDFIX
+
+FIX ("Actual",&LastYr,"P_000")
+	FIX (@RELATIVE("7001",0),@CHILDREN("403"))
+  "Driver Volume" (
+    IF (@ISMBR(@Relative("YearTotal",0)))
+        IF ("Driver"->"Plan"->&NextYear->"BegBalance" ==1)
+          "Driver Volume" = "4001"->"P_TP1"->&ActVersion;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==2)
+          "Driver Volume" = "Units"->"P_TP1"->&ActVersion;;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==3)
+          "Driver Volume" = "9000"->&ActVersion * 2080/12;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==4)
+          "Driver Volume" = "Sales Calls"->"BegBalance"->&ActVersion/12;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==5)
+          "Driver Volume" = "Trips"->&ActVersion;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==6)
+          "Driver Volume" = "Square Feet"->&ActVersion/12;
+        ENDIF
+      ENDIF
+	  )
+  "Driver Rate" (
+    IF (@ISMBR("BegBalance"))
+        IF ("Driver Volume"->"YearTotal" != #missing)
+           "Driver Rate" = &ActVersion->"YearTotal" / "Driver Volume"->"YearTotal";
+        ENDIF
+      ENDIF
+	  )
+	ENDFIX
+ENDFIX
+
+FIX ("Plan",&CurYr,"P_000")
+	FIX (@RELATIVE("7001",0),@CHILDREN("403"))
+  "Driver Volume" (
+    IF (@ISMBR(@Relative("YearTotal",0)))
+        IF ("Driver"->"Plan"->&NextYear->"BegBalance" ==1)
+          "Driver Volume" = "4001"->"P_TP1"->&PlanVersion;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==2)
+          "Driver Volume" = "Units"->"P_TP1"->&PlanVersion;;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==3)
+          "Driver Volume" = "9000"->&PlanVersion * 2080/12;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==4)
+          "Driver Volume" = "Sales Calls"->"BegBalance"->&PlanVersion/12;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==5)
+          "Driver Volume" = "Trips"->&PlanVersion;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==6)
+          "Driver Volume" = "Square Feet"->&PlanVersion/12;
+        ENDIF
+      ENDIF
+	  )
+  "Driver Rate" (
+    IF (@ISMBR("BegBalance"))
+        IF ("Driver Volume"->"YearTotal" != #missing)
+           "Driver Rate" = &PlanVersion->"YearTotal" / "Driver Volume"->"YearTotal";
+        ENDIF
+      ENDIF
+	  )
+	ENDFIX
+ENDFIX
+
+FIX ("Forecast",&CurYr,"P_000")
+	FIX (@RELATIVE("7001",0),@CHILDREN("403"))
+  "Driver Volume" (
+    IF (@ISMBR(@Relative("YearTotal",0)))
+        IF ("Driver"->"Plan"->&NextYear->"BegBalance" ==1)
+          "Driver Volume" = "4001"->"P_TP1"->&ForVersion;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==2)
+          "Driver Volume" = "Units"->"P_TP1"->&ForVersion;;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==3)
+          "Driver Volume" = "9000"->&ForVersion * 2080/12;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==4)
+          "Driver Volume" = "Sales Calls"->"BegBalance"->&ForVersion/12;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==5)
+          "Driver Volume" = "Trips"->&ForVersion;
+        ELSEIF ("Driver"->"Plan"->&NextYear->"BegBalance" ==6)
+          "Driver Volume" = "Square Feet"->&ForVersion/12;
+        ENDIF
+      ENDIF
+	  )
+  "Driver Rate" (
+    IF (@ISMBR("BegBalance"))
+        IF ("Driver Volume"->"YearTotal" != #missing)
+           "Driver Rate" = &ForVersion->"YearTotal" / "Driver Volume"->"YearTotal";
+        ENDIF
+      ENDIF
+	  )
+	ENDFIX
+ENDFIX
+
+FIX ("Plan",&NextYear,"P_000")
+	FIX (@RELATIVE("7001",0),@CHILDREN("403"))
+  "Driver Rate" (
+    IF (@ISMBR("BegBalance"))
+        IF ("Driver" == 1)
+          "Driver Rate" = "Rate Pct";
+        ELSEIF (("Driver" == 7 OR "Driver" == #missing) AND "Method" != #missing)
+          "Driver Rate" = 1 +"Rate Pct";
+        ELSEIF ("Method" == 1)
+           "Driver Rate" = @MDSHIFT("Driver Rate"->"Actual",-2,"Year",) * (1 + "Rate Pct"->"BegBalance");
+        ELSEIF ("Method" == 2)
+           "Driver Rate" = @MDSHIFT("Driver Rate"->"Plan",-1,"Year",) * (1 + "Rate Pct"->"BegBalance");
+        ELSEIF ("Method" == 3)
+           "Driver Rate" = @MDSHIFT("Driver Rate"->"Forecast",-1,"Year",) * (1 + "Rate Pct"->"BegBalance");
+        ENDIF
+      ENDIF
+	  )
+  &CurVersion = "Driver Volume" * "Driver Rate"->"BegBalance";
+	ENDFIX
+ENDFIX
+
+FIX ("Plan","Adj Plan","Revised Plan",&CurVersion,&NextYear,@ICHILDREN("403"))
+   @IDESCENDANTS("OpEx");
+ENDFIX
+
+FIX (&CurVersion,&NextYear);
+   "Revised Plan" = "Plan" + "Adj Plan";
+ENDFIX]]></script>
+    </rule>
+    <rule id="50085" name="Operating Expenses Set Driver" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="enablePostProcessing">false</property>
+      <property name="display_label">Operating Expenses Set Driver</property>
+      <property name="enablePreProcessing">false</property>
+      <script><![CDATA[SET UPDATECALC OFF;
+SET AGGMISSG ON;
+FIX ("Plan",&NextYear,@CHILDREN("403"),"BegBalance","P_000")
+	"Method" (
+	IF ("Actual"->&ActVersion->&LastYr->"YearTotal" == #missing AND NOT @ISMBR("7110"))
+	"Method" = #missing;
+  "Driver" = #missing;
+	"Rate Pct" = #missing;
+	ELSE
+	"Method" = "No Entity"->"Method";
+  "Driver" = "No Entity"->"Driver";
+	"Rate Pct" = "No Entity"->"Rate Pct";
+	ENDIF
+	)
+ENDFIX
+
+]]></script>
+    </rule>
+    <rule id="50072" name="Revenue Forecast - Products" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">plan1</property>
+      <property name="display_label">Revenue Forecast - Products</property>
+      <variable_references>
+        <variable_reference id="1" name="Version">
+          <property name="seq">1</property>
+          <property name="application">Vision</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="scope">Vision</property>
+          <property name="type">3</property>
+          <property name="hidden">false</property>
+          <property name="security">Use Default</property>
+          <property name="rule_name">Revenue Forecast - Products</property>
+        </variable_reference>
+        <variable_reference id="2" name="Department">
+          <property name="seq">2</property>
+          <property name="application">Vision</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="scope">Vision</property>
+          <property name="type">3</property>
+          <property name="hidden">false</property>
+          <property name="hasvalue">true</property>
+          <property name="rule_name">Revenue Forecast - Products</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[SET UPDATECALC OFF ;
+SET AGGMISSG ON;
+FIX (&CurForecast,{Version},{Department})
+  FIX (@CHILDREN("P_TP1"),@CHILDREN("P_TP2"))
+    "4110"(
+      IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4)))
+        "4110" = @ROUND("Units" * "ASP",2);
+      ENDIF
+    )
+    "4001";
+    "5110"(
+      IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4)))
+        "5110" = @ROUND("4110" * (1 - "Gross Margin %"),2);
+      ENDIF
+    )
+    @IDESCENDANTS("GP");
+  ENDFIX
+  FIX ("Units",@IDESCENDANTS("GP"))
+    CALC DIM ("Product");
+  ENDFIX
+ENDFIX
+FIX (&CurForecast,{Version},{Department})
+  "ASP" = @ROUND("4110" / "Units",2);
+  "COS Rate" = @ROUND("5110" / "Units",2);
+  "Gross Margin %" = @ROUND("GP" / "4001",2);
+  "Sales Calls"(
+    IF (@ISMBR(&QRFYr4) AND @ISMBR("BegBalance"))
+      "Sales Calls" = "Units"->"P_TP1"->"Rolling" / "Avg Order Size" / "Close Rate" * "Travel %";
+    ENDIF
+  )
+ENDFIX]]></script>
+    </rule>
+    <rule id="50073" name="Revenue Forecast - Services" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="enablePostProcessing">false</property>
+      <property name="display_label">Revenue Forecast - Services</property>
+      <property name="enablePreProcessing">false</property>
+      <variable_references>
+        <variable_reference id="2" name="Department">
+          <property name="seq">1</property>
+          <property name="application">Vision</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="type">3</property>
+          <property name="hidden">true</property>
+          <property name="security">Use Default</property>
+          <property name="rule_name">Revenue Forecast - Services</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[/* Start Template:SET commands*/
+SET UPDATECALC OFF ;
+SET CREATENONMISSINGBLK OFF ;/* End Template:SET commands*/
+
+FIX (&CurForecast,&CurVersion)
+  FIX (  @CHILDREN("P_TP3"))
+    {Department}(
+      @CALCMODE(TOPDOWN);
+      IF(@ISMBR("4120"))
+      IF (("BegBalance"->&QRFYr1->"Pct" <> #missing) AND ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4))))
+        
+        /*STARTCOMPONENT:FORMULA*/
+        "4120" = @ROUND("4110"->"P_TP1" * "BegBalance"->&QRFYr1->"Pct",2);
+        /*ENDCOMPONENT*/
+      ENDIF
+      ENDIF
+    )
+    {Department}(
+      @CALCMODE(TOPDOWN);
+      IF(@ISMBR("4130"))
+      IF (("BegBalance"->&QRFYr1->"Pct" <> #missing) AND ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4))))
+        
+        /*STARTCOMPONENT:FORMULA*/
+        "4130" = @ROUND("4110"->"P_TP1" * "BegBalance"->&QRFYr1->"Pct",2);
+        /*ENDCOMPONENT*/
+      ENDIF
+      ENDIF
+    )
+    {Department}(
+     @CALCMODE(TOPDOWN);
+     IF(@ISMBR("4140"))
+      IF (("BegBalance"->&QRFYr1->"Pct" <> #missing) AND ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4))))
+        
+        /*STARTCOMPONENT:FORMULA*/
+        "4140" = @ROUND("4110"->"P_TP1" * "BegBalance"->&QRFYr1->"Pct",2);
+        /*ENDCOMPONENT*/
+      ENDIF
+     ENDIF
+    )
+    {Department}(
+      @CALCMODE(TOPDOWN);
+      IF(@ISMBR("4150"))
+      IF (("BegBalance"->&QRFYr1->"Pct" <> #missing) AND ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4))))
+        
+        /*STARTCOMPONENT:FORMULA*/
+        "4150" = @ROUND("4110"->"P_TP1" * "BegBalance"->&QRFYr1->"Pct",2);
+        /*ENDCOMPONENT*/
+      ENDIF
+     ENDIF
+    )
+    
+    /*STARTCOMPONENT:FORMULA*/
+    "4001";
+    /*ENDCOMPONENT*/
+  ENDFIX
+  FIX (  @CHILDREN("P_TP3"))
+    {Department}(
+      @CALCMODE(TOPDOWN);
+      IF(@ISMBR("5110"))
+      IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4)))
+        
+        /*STARTCOMPONENT:FORMULA*/
+        "5110" = @ROUND("4001" * "5110"->"BegBalance"->&QRFYr1->"Pct",2);
+        /*ENDCOMPONENT*/
+      ENDIF
+      ENDIF
+    )
+    
+    /*STARTCOMPONENT:FORMULA*/
+    @IDESCENDANTS("GP");
+    /*ENDCOMPONENT*/
+  ENDFIX
+  FIX (  @IDESCENDANTS("GP"))
+    
+    /*STARTCOMPONENT:SCRIPT*/
+    CALC DIM ("Product","Entity");
+    /*ENDCOMPONENT*/
+  ENDFIX
+ENDFIX]]></script>
+    </rule>
+    <rule id="50074" name="Revenue Plan - Products" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Revenue Plan - Products</property>
+      <variable_references>
+        <variable_reference id="1" name="Department">
+          <property name="seq">1</property>
+          <property name="application">Vision</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="type">3</property>
+          <property name="hidden">false</property>
+          <property name="hasvalue">true</property>
+          <property name="rule_name">Revenue Plan - Products</property>
+        </variable_reference>
+        <variable_reference id="2" name="Year">
+          <property name="seq">2</property>
+          <property name="application">Vision</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="type">3</property>
+          <property name="hidden">false</property>
+          <property name="hasvalue">true</property>
+          <property name="rule_name">Revenue Plan - Products</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[SET UPDATECALC OFF ;
+SET AGGMISSG ON;
+FIX ({Year},"Plan",&CurVersion)
+  FIX ("Jan":"Dec")
+    FIX ({Department})
+      FIX (@CHILDREN("P_TP1"),@CHILDREN("P_TP2"))
+        "Units" = @ROUND("Units",0);
+        "4110" = @ROUND("Units" * "ASP",2);
+        "4001";
+        "5110" = @ROUND("4110" * (1 - "Gross Margin %"),2);
+        @IDESCENDANTS("GP");
+      ENDFIX
+      FIX ("Units",@IDESCENDANTS("GP"))
+        CALC DIM ("Product");
+      ENDFIX
+    ENDFIX
+    FIX (@ICHILDREN("P_TP1"),@ICHILDREN("P_TP2"),"Total Product")
+      "ASP" = @ROUND("4110" / "Units",2);
+      "Gross Margin %" = @ROUND("GP" / "4001",2);
+    ENDFIX
+  ENDFIX
+  "Sales Calls";
+ENDFIX]]></script>
+    </rule>
+    <rule id="50076" name="Revenue Plan - Services" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="enablePostProcessing">false</property>
+      <property name="display_label">Revenue Plan - Services</property>
+      <property name="enablePreProcessing">false</property>
+      <variable_references>
+        <variable_reference id="1" name="Department">
+          <property name="seq">1</property>
+          <property name="application">Vision</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="type">3</property>
+          <property name="hidden">false</property>
+          <property name="security">Use Default</property>
+          <property name="rule_name">Revenue Plan - Services</property>
+        </variable_reference>
+        <variable_reference id="2" name="Year">
+          <property name="seq">2</property>
+          <property name="application">Vision</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="type">3</property>
+          <property name="hidden">false</property>
+          <property name="security">Use Default</property>
+          <property name="rule_name">Revenue Plan - Services</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[SET UPDATECALC OFF ;
+SET AGGMISSG ON;
+SET CREATENONMISSINGBLK ON ;
+
+FIX ({Year},"Plan",&CurVersion)
+  FIX ({Department})
+    FIX (@CHILDREN("P_TP3"))
+      "4120" = @ROUND("4110"->"P_TP1" * "BegBalance"->"Pct",2);
+      "4130" = @ROUND("4110"->"P_TP1" * "BegBalance"->"Pct",2);
+      "4140" = @ROUND("4110"->"P_TP1" * "BegBalance"->"Pct",2);
+      "4150" = @ROUND("4110"->"P_TP1" * "BegBalance"->"Pct",2);
+      "4001";
+    ENDFIX
+    FIX (@CHILDREN("P_TP3"))
+      "5110" = @ROUND("4001" * "5110"->"BegBalance"->"Pct",2);
+      @IDESCENDANTS("GP");
+    ENDFIX
+  ENDFIX
+  FIX (@IDESCENDANTS("GP"))
+    CALC DIM ("Product","Entity");
+  ENDFIX
+ENDFIX
+
+
+		]]></script>
+    </rule>
+    <rule id="50078" name="Salary Forecast" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Salary Forecast</property>
+      <property name="disabled">false</property>
+      <variable_references>
+        <variable_reference id="1" name="Version">
+          <property name="seq">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="security">Use Default</property>
+          <property name="rule_name">Salary Forecast</property>
+        </variable_reference>
+        <variable_reference id="2" name="Department">
+          <property name="seq">2</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Salary Forecast</property>
+          <property name="hasvalue">true</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[SET UPDATECALC OFF ;
+SET AGGMISSG ON;
+FIX (&CurForecast,{Version},{Department},"P_000")
+  "5800"(
+    IF ((@ISMBR(&QRFYr1) AND @ISDESC(&QRFPer1)) OR (@ISMBR(&QRFYr2) AND @ISDESC(&QRFPer2)) OR (@ISMBR(&QRFYr3) AND @ISDESC(&QRFPer3)) OR (@ISMBR(&QRFYr4) AND @ISDESC(&QRFPer4)))
+      "5800" = @ROUND("9000" * "Average Salaries",2);
+      "6100" = @ROUND("5800" * "Employee Benefits %",2);
+    ENDIF
+  )
+  "6000";
+ENDFIX]]></script>
+    </rule>
+    <rule id="50077" name="Salary Plan" product="Planning">
+      <property name="application">Vision</property>
+      <property name="plantype">Plan1</property>
+      <property name="display_label">Salary Plan</property>
+      <variable_references>
+        <variable_reference id="2" name="Department">
+          <property name="seq">1</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Salary Plan</property>
+          <property name="hasvalue">true</property>
+        </variable_reference>
+        <variable_reference id="1" name="Version">
+          <property name="seq">2</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Salary Plan</property>
+        </variable_reference>
+        <variable_reference id="3" name="Year">
+          <property name="seq">3</property>
+          <property name="useAsOverrideValue">false</property>
+          <property name="application">Vision</property>
+          <property name="type">3</property>
+          <property name="scope">Vision</property>
+          <property name="hidden">false</property>
+          <property name="rule_name">Salary Plan</property>
+          <property name="hasvalue">true</property>
+        </variable_reference>
+      </variable_references>
+      <script><![CDATA[FIX ({Year},"Plan",{Version})
+  FIX ({Department},"P_000")
+    "5800" = @ROUND("9000" * "Average Salaries",2);
+    "6100" = @ROUND("5800" * "Employee Benefits %",2);
+    "6000";
+  ENDFIX
+ENDFIX]]></script>
+    </rule>
+  </rules>
+  <components></components>
+  <DimensionMapping>
+    <DimensionMap name="Period" type="Period"></DimensionMap>
+    <DimensionMap name="Year" type="Year"></DimensionMap>
+    <DimensionMap name="Scenario" type="Scenario"></DimensionMap>
+    <DimensionMap name="Account" type="Account"></DimensionMap>
+    <DimensionMap name="Version" type="Version"></DimensionMap>
+    <DimensionMap name="Entity" type="Entity"></DimensionMap>
+  </DimensionMapping>
+</HBRRepo>

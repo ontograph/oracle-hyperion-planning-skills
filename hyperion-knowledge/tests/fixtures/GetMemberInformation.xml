@@ -1,0 +1,13 @@
+<?xml version="1.0" standalone="yes"?>
+
+<res_GetMemberInformation><property name="Name">1110</property>
+<property name="Dimension">Account</property>
+<property name="ExchangeRate">None</property>
+<property name="Enable445">false</property>
+<property name="PlanningAccountType">Asset</property>
+<property name="SkipValue">none</property>
+<property name="TimeBalance">Balance</property>
+<property name="VarianceReporting">NonExpense</property>
+<property name="PlanningSubAccountType">None</property>
+<property name="Aliases"><property name="AliasNames">1110: Cash|1110: Cash</property><property name="AliasTables">Default|English</property></property></res_GetMemberInformation>
+

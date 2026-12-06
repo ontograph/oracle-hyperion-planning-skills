@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+# local snapshots, logs, locks and data never belong in the repository
+*.db
+*.db-wal
+*.db-shm
+*.lock
+*.log
+*.csv
+hyperion_data/
+wheels/*.whl
+.hyperion-install
+dist/
+# internal: release tooling names site-specific values; builder rules describe this server
+tools/
+hyperion-knowledge/docs/BUILDER_RULES.md

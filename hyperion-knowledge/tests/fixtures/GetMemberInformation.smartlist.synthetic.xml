@@ -1,0 +1,6 @@
+<?xml version="1.0" standalone="yes"?>
+
+<res_GetMemberInformation><property name="Name">9200</property>
+<property name="Dimension">Account</property>
+<property name="DataType">Smart List</property>
+<property name="SmartList">Method</property></res_GetMemberInformation>

@@ -1,0 +1,4 @@
+<?xml version="1.0" standalone="yes"?>
+
+<res_EnumDims><dimList><dim name="Account" id="0" alias="" type="Accounts"/><dim name="Period" id="1" alias="" type="Time"/><dim name="Year" id="2" alias="" type="Year"/><dim name="Scenario" id="3" alias="" type="Scenario"/><dim name="Version" id="4" alias="" type="Version"/><dim name="Entity" id="5" alias="" type="Entity"/><dim name="Product" id="6" alias="" type="None"/></dimList></res_EnumDims>
+

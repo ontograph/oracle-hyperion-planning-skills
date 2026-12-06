@@ -1,0 +1,4 @@
+<?xml version="1.0" standalone="yes"?>
+
+<res_GetFormProperties><SuppressEmptyBlocks>1</SuppressEmptyBlocks><SuppressMissingRows>1</SuppressMissingRows><SuppressMissingCols>0</SuppressMissingCols><GridSpreadEnabled>1</GridSpreadEnabled><RequireMultiCurrency>0</RequireMultiCurrency><AllowAddRows>0</AllowAddRows><Hidden>0</Hidden><ReadOnly>0</ReadOnly><MassAllocateEnabled>0</MassAllocateEnabled><OfflineUsageEnabled>0</OfflineUsageEnabled></res_GetFormProperties>
+

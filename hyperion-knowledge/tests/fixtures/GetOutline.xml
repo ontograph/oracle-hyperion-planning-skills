@@ -1,0 +1,32 @@
+<?xml version="1.0" standalone="yes"?>
+
+<res_GetOutline><timestamp>2026-12-05 16:39:50.0</timestamp><cubeName>Plan1</cubeName><locationAlias enc="1">_BsCube_|_PnlCube_</locationAlias><sourceCubes enc="1">Plan3|Plan2</sourceCubes><substVars><var name="LastYr">FY12</var>
+<var name="CurYr">FY13</var>
+<var name="NextYear">FY14</var>
+<var name="Yr3">FY15</var>
+<var name="Yr4">FY16</var>
+<var name="ThisMonth">Jun</var>
+<var name="CurScenario">Plan</var>
+<var name="CurVersion">Working</var>
+<var name="ActVersion">Working</var>
+<var name="ForVersion">Working</var>
+<var name="PlanVersion">Working</var>
+<var name="Yr5">FY17</var>
+<var name="CurForecast">Forecast</var>
+<var name="QRFYr1">FY13</var>
+<var name="QRFPer1">Q3</var>
+<var name="QRFYr2">FY13</var>
+<var name="QRFPer2">Q4</var>
+<var name="QRFYr3">FY14</var>
+<var name="QRFPer3">Q1</var>
+<var name="QRFYr4">FY14</var>
+<var name="QRFPer4">Q2</var>
+<var name="QCYYr1">FY13</var>
+<var name="QCYPer1">Q1</var>
+<var name="QCYYr2">FY13</var>
+<var name="QCYPer2">Q2</var>
+<var name="ThisYear">FY13</var>
+<var name="Year3">FY14</var>
+<var name="CurEntity">TD</var>
+</substVars><outline>abcdefgh</outline></res_GetOutline>
+
