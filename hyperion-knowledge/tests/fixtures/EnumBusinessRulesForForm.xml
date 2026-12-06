@@ -1,0 +1,6 @@
+<?xml version="1.0" standalone="yes"?>
+
+<res_EnumBusinessRulesForForm><rules><rule type="native" rtp="0" page="1" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">&lt;Calculate Form&gt;</rule>
+<rule type="sequence" rtp="1" page="0" cube="Plan1" runOnSave="1" useMRU="1" hidePrompt="1" runOnLoad="0">Financial Statements - Forecast</rule>
+</rules></res_EnumBusinessRulesForForm>
+

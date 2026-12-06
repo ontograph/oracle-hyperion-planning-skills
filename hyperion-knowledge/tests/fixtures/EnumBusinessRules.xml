@@ -1,0 +1,35 @@
+<?xml version="1.0" standalone="yes"?>
+
+<res_EnumBusinessRules><rules><rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Allocate Plan Targets</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Balance Sheet - Forecast</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Balance Sheet - Plan</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Cash Flow - Forecast</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Cash Flow - Plan</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Clear Facilities Allocation</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Clear HR Allocation</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Clear Plan Targets</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Clear Revenue Forecast</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Facilities Allocation</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">HR Allocation</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Income Statement - Forecast</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Income Statement - Plan</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Revenue Forecast - Products</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Revenue Forecast - Services</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Revenue Plan - Products</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Revenue Plan - Services</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Salary Plan</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Salary Forecast</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Capex Plan</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Capex Forecast</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Operating Expenses Plan</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Operating Expense Adj Plan</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Copy Plan Drivers and Rates</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Copy Actual Drivers and Rates</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Operating Expenses Set Driver</rule>
+<rule type="graphical" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Operating Expenses Forecast</rule>
+<rule type="sequence" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Financial Statements - Forecast</rule>
+<rule type="sequence" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Financial Statements - Plan</rule>
+<rule type="sequence" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Revenue Forecast</rule>
+<rule type="sequence" rtp="1" page="0" cube="Plan1" runOnSave="0" useMRU="0" hidePrompt="0" runOnLoad="0">Revenue Plan</rule>
+</rules></res_EnumBusinessRules>
+

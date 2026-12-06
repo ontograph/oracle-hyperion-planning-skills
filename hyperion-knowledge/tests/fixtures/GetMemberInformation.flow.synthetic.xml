@@ -1,0 +1,8 @@
+<?xml version="1.0" standalone="yes"?>
+
+<res_GetMemberInformation><property name="Name">4110</property>
+<property name="Dimension">Account</property>
+<property name="PlanningAccountType">Revenue</property>
+<property name="SkipValue">none</property>
+<property name="TimeBalance">Flow</property>
+<property name="VarianceReporting">NonExpense</property></res_GetMemberInformation>

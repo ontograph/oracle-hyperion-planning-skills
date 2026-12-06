@@ -1,0 +1,6 @@
+<?xml version="1.0" standalone="yes"?>
+
+<res_GetMemberInformation><property name="Name">Margin</property>
+<property name="Dimension">Account</property>
+<property name="DataType">Percentage</property>
+<property name="TimeBalance">Average</property></res_GetMemberInformation>

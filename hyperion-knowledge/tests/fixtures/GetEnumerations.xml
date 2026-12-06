@@ -1,0 +1,4 @@
+<?xml version="1.0" standalone="yes"?>
+
+<res_GetEnumerations><enumerations><enumeration id="1" name="Method" total="3" lastModifiedTime="1796488782000"><names enc="1">LYActPct|CYPlanPct|CYFcstPct</names><labels enc="1">LY Actual +/- %|CY Plan +/- %|CY Fcst +/- %</labels><vals enc="1">1|2|3</vals><gridMissingLabelType>DropDown</gridMissingLabelType></enumeration></enumerations></res_GetEnumerations>
+

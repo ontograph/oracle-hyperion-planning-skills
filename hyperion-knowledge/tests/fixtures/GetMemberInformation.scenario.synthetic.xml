@@ -1,0 +1,8 @@
+<?xml version="1.0" standalone="yes"?>
+
+<res_GetMemberInformation><property name="Name">Forecast</property>
+<property name="Dimension">Scenario</property>
+<property name="StartYear">FY13</property>
+<property name="EndYear">FY14</property>
+<property name="StartPeriod">Jan</property>
+<property name="EndPeriod">Dec</property></res_GetMemberInformation>

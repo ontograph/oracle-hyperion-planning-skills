@@ -1,0 +1,8 @@
+# Third-party Python packages for the Hyperion skills, installed by install.py from the local wheels/ folder (no internet).
+# The skills use only the Python standard library today, so nothing is listed. To add a package:
+#   1. add a line:  name  or  name==version            (other pip syntax is not supported here)
+#   2. on a computer with internet:  python3 install.py --download-wheels
+#        for another computer add e.g.  --platform win_amd64 --python-version 3.12
+#                                  or   --platform macosx_11_0_arm64 --python-version 3.12
+#      pure-python wheels (*-none-any.whl) work everywhere and install even without pip
+#   3. copy skills/wheels/ with the rest of _wrk and run check.cmd / check.sh --install on each computer

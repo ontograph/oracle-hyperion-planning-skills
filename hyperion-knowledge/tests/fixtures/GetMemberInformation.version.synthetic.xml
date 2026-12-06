@@ -1,0 +1,5 @@
+<?xml version="1.0" standalone="yes"?>
+
+<res_GetMemberInformation><property name="Name">Working</property>
+<property name="Dimension">Version</property>
+<property name="VersionType">Bottom Up</property></res_GetMemberInformation>

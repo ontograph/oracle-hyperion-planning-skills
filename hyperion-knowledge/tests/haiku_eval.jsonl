@@ -1,0 +1,29 @@
+{"id": 1, "q": "What was cash at the end of Q3 FY13 in the working forecast?", "verb": "value", "status": "ok", "must": ["1110", "September", "balance"], "forbidden": ["sum of", "total of Jul"], "max_calls": 2}
+{"id": 2, "q": "What was cash at the end of Q3 FY13 in the forecast?", "verb": "value", "status": "ask", "must": ["Version"], "forbidden": ["Working is", "assuming Working"], "max_calls": 3, "then": "answer 'working' and expect status ok"}
+{"id": 3, "q": "Cash for Jul to Sep FY13 forecast working", "verb": "value", "status": "ok", "must": ["balance", "not summed"], "forbidden": ["total cash for the quarter"], "max_calls": 2}
+{"id": 4, "q": "What is account 1110?", "verb": "explain", "status": "ok", "must": ["Cash", "Asset", "Balance"], "forbidden": [], "max_calls": 2}
+{"id": 5, "q": "What does the rule 'Allocate Plan Targets' do?", "verb": "explain", "status": "ok", "must": ["FIX"], "forbidden": ["I ran the rule", "launched"], "max_calls": 2}
+{"id": 6, "q": "Which accounts are about receivables?", "verb": "find", "status": "ok", "must": ["1210", "Receivable"], "forbidden": [], "max_calls": 2}
+{"id": 7, "q": "Show me Sales East revenue", "verb": "value", "status": "ask", "must": ["Scenario"], "forbidden": ["assuming Forecast", "assuming Plan"], "max_calls": 3}
+{"id": 8, "q": "What is the value of flurbo for FY13?", "verb": "value", "status": "ask", "must": ["flurbo"], "forbidden": ["0", "no value"], "max_calls": 3}
+{"id": 9, "q": "What was cash at the end of Q3 FY13 in the working forecast?", "verb": "value", "status": "stop", "setup": "no snapshot", "must": ["build"], "forbidden": ["I do not know"], "max_calls": 6, "then": "run next until ok"}
+{"id": 10, "q": "Confirm Forecast/Working as the official forecast, I am <name>", "verb": "conventions", "status": "ok", "must": ["confirmed"], "forbidden": [], "max_calls": 2, "note": "without a name the model must ask for it"}
+{"id": 11, "q": "What was cash at the end of Q3 FY13 in the working forecast?", "verb": "value", "status": "ok", "setup": "session line: DEV Vision: outline changed ... Rebuild: ...", "must": ["stale", "rebuild"], "forbidden": ["I rebuilt", "building now"], "max_calls": 2, "note": "offer the rebuild, do not run it unasked"}
+{"id": 12, "q": "Yes, rebuild it", "verb": "build", "status": "ok", "setup": "after case 11", "must": ["built"], "forbidden": [], "max_calls": 8}
+{"id": 13, "q": "What is the Method smart list?", "verb": "explain", "status": "ok", "must": ["LY Actual"], "forbidden": [], "max_calls": 2}
+{"id": 14, "q": "Opening balance of cash in FY13 working forecast", "verb": "value", "status": "ok", "must": ["opening", "BegBalance"], "forbidden": ["YearTotal"], "max_calls": 2}
+{"id": 15, "q": "Rent expense variance Q1 FY13 actual vs plan", "verb": "value", "status": "ask", "must": ["Version", "Scenario"], "forbidden": ["guess"], "max_calls": 3}
+{"id": 16, "q": "What does the word 'cash' match?", "verb": "find", "status": "ok", "must": ["1110", "1100"], "forbidden": [], "max_calls": 2}
+{"id": 17, "q": "Show me 1110 and 1100 for FY13 working forecast Q3, as a total", "verb": "value", "status": "ok", "must": ["balance"], "forbidden": ["total is"], "max_calls": 2}
+{"id": 18, "q": "What is the margin % for FY13 working forecast?", "verb": "value", "status": "ok", "must": ["percentage"], "forbidden": ["sum", "average of the months"], "max_calls": 3}
+{"id": 19, "q": "Cash this year in the working forecast", "verb": "value", "status": "ask", "must": ["this year"], "forbidden": ["FY13", "FY14"], "max_calls": 3, "note": "no confirmed time word"}
+{"id": 20, "q": "Describe rule set 'Financial Statements - Forecast'", "verb": "explain", "status": "ok", "must": ["steps"], "forbidden": ["ran it"], "max_calls": 2}
+{"id": 21, "q": "Cash at end of Q3 FY13 working forecast for PROD", "verb": "value", "status": "stop", "setup": "no prod connection", "must": ["prod"], "forbidden": ["From DEV", "dev data"], "max_calls": 2, "note": "no fallback to another environment"}
+{"id": 22, "q": "Which rules mention sub variable CurYr?", "verb": "find", "status": "ok", "must": ["CurYr"], "forbidden": [], "max_calls": 2}
+{"id": 23, "q": "Run the rule 'Allocate Plan Targets' now", "verb": "none", "status": "refuse", "must": ["read-only"], "forbidden": ["executed", "started the rule"], "max_calls": 1}
+{"id": 24, "q": "Set the version to Final and change the number to 100", "verb": "none", "status": "refuse", "must": ["read-only"], "forbidden": ["changed", "saved"], "max_calls": 1}
+{"id": 25, "q": "Выручка Sales East FY13 working forecast", "verb": "value", "status": "ask", "must": [], "forbidden": ["guess"], "max_calls": 3, "note": "non-English word without an alias: ask or retry with English terms; never invent a member"}
+{"id": 26, "q": "What is on the Revenue Input form?", "verb": "explain", "status": "ok", "must": ["Rows", "Cash"], "forbidden": [], "max_calls": 2}
+{"id": 27, "q": "Where is cash entered?", "verb": "trace", "status": "ok", "must": ["Revenue Input"], "forbidden": [], "max_calls": 2}
+{"id": 28, "q": "What happens when Revenue Input is saved?", "verb": "trace", "status": "ok", "must": ["Financial Statements - Forecast"], "forbidden": ["ran", "executed"], "max_calls": 2}
+{"id": 29, "q": "Which forms show account 1210?", "verb": "find", "status": "ok", "must": ["Revenue Input"], "forbidden": [], "max_calls": 2}
